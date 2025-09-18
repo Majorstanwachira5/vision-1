@@ -1,0 +1,63 @@
+{
+  "vision-service": {
+    "name": "BioVision Vision Service",
+    "baseUrl": "http://localhost:5000",
+    "endpoints": {
+      "health": "/health",
+      "products": "/api/v1/products",
+      "surveys": "/api/v1/surveys",
+      "productCategories": "/api/v1/product-categories",
+      "outlets": "/api/v1/map",
+      "events": "/api/v1/events",
+      "eventCategories": "/api/v1/event-categories",
+      "content": "/api/v1/content",
+      "newsletters": "/api/v1/newsletters",
+      "outletProductAvailability": "/api/v1/map/outlet-product-availability"
+    },
+    "authentication": {
+      "type": "header",
+      "tokenHeader": "Authorization",
+      "tokenPrefix": "Bearer",
+      "apiKeyHeader": "x-api-key"
+    },
+    "documentation": {
+      "swagger": "/docs",
+      "postman": "./test-endpoints.md"
+    }
+  },
+  "external-services": {
+    "userService": {
+      "baseUrl": "http://localhost:3001/api/v1",
+      "endpoints": {
+        "verifyToken": "/users/verify-token"
+      }
+    },
+    "searchService": {
+      "baseUrl": "http://localhost:5001/api/search",
+      "timeout": 10000
+    },
+    "geocodeService": {
+      "provider": "OpenCage",
+      "baseUrl": "https://api.opencagedata.com/geocode/v1",
+      "requiresApiKey": true
+    }
+  },
+  "infrastructure": {
+    "database": {
+      "type": "PostgreSQL",
+      "host": "localhost",
+      "port": 5433,
+      "name": "biovision"
+    },
+    "cache": {
+      "type": "Redis",
+      "host": "localhost",
+      "port": 6390
+    },
+    "messaging": {
+      "type": "Kafka",
+      "brokers": ["localhost:9092"],
+      "clientId": "biovision-vision-service"
+    }
+  }
+}
